@@ -1,0 +1,53 @@
+[project]
+name = "conch-rpg"
+version = "0.1.0"
+description = "A collaborative AI Dungeon Master that works inside Conch channels"
+readme = "README.md"
+requires-python = ">=3.12"
+# License not yet chosen: see docs/DECISIONS.md (OD-6). Until then, all rights reserved.
+dependencies = [
+    "httpx>=0.27,<1",
+]
+
+[project.scripts]
+conch-rpg = "conch_rpg.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/conch_rpg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+    "S311",  # random is used for dice behind an injectable RNG; not for secrets
+    "S101",  # assert is used only to narrow types of internal invariants (see AGENTS.md)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Only "IN (?,?)" placeholder lists are interpolated, generated from the Audience enum.
+"src/conch_rpg/memory/store.py" = ["S608"]
+"tests/**" = ["S101", "S105", "S106", "S108"]
+"scripts/**" = ["S603"]  # the integration script runs the conch CLI it was given
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]

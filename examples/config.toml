@@ -1,0 +1,58 @@
+# conch-rpg example configuration. Copy to ./config.toml (git-ignored) and edit.
+# Secrets never go in this file: the Conch credential comes from $CONCH_RPG_TOKEN
+# or a chmod-600 token file; LLM API keys come from the environment variable
+# named by llm.api_key_env.
+
+[conch]
+server = "http://127.0.0.1:8080"
+token_file = "~/.config/conch-rpg/agent.token"   # chmod 600
+poll_interval_seconds = 2.0
+
+[storage]
+database = "~/.local/share/conch-rpg/campaigns.db"
+
+[llm]
+# Default: a local Ollama model. Nothing leaves this machine.
+provider = "ollama"
+model = "qwen3:14b"
+endpoint = "http://127.0.0.1:11434"
+max_output_tokens = 1024
+temperature = 0.8
+
+# A hosted API instead (campaign text, secrets included in DM channels, is then
+# sent to that provider). Both lines below are required to consent:
+#   provider = "anthropic"
+#   model = "claude-sonnet-5-5"
+#   api_key_env = "ANTHROPIC_API_KEY"
+#   allow_hosted = true
+
+[bot]
+command_prefix = "!rpg"
+max_replies_per_minute = 6
+context_messages = 20
+reply_to_agents = false
+
+# [prompts]
+# system_file = "prompts/system.md"      # replace the base persona
+# workshop = "Mode: ..."                 # or override a mode inline
+# (The fixed safety rules are always added and cannot be overridden.)
+
+[experimental]
+# Active Dungeon Master mode (the bot narrates to players). Off by default.
+active_dm = false
+
+[[campaigns]]
+slug = "shattered-coast"
+name = "The Shattered Coast"
+ruleset = "freeform"          # the homebrew ruleset will be added once documented
+dms = [2, 3]                  # Conch principal ids of the human DMs
+approvals_required = 1        # DM approvals needed to make a proposal canon
+prompt = "Low-magic, salt-and-storm coastal intrigue. Grounded, not epic."
+
+[[campaigns.channels]]
+channel = "coast-dms"         # a private Conch channel: the DMs and the bot only
+mode = "workshop"
+
+# [[campaigns.channels]]
+# channel = "coast-session"   # private DM-assistant channel used during play
+# mode = "assistant"

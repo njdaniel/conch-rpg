@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Local runtime state and secrets: never commit.
+*.db
+*.db-wal
+*.db-shm
+*.token
+.env
+.env.*
+config.toml
+!examples/config.toml
+exports/
