@@ -97,3 +97,7 @@ make test      # tests only
 ```
 
 See [AGENTS.md](AGENTS.md) for the rules every change follows.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

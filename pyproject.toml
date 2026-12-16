@@ -4,7 +4,8 @@ version = "0.1.0"
 description = "A collaborative AI Dungeon Master that works inside Conch channels"
 readme = "README.md"
 requires-python = ">=3.12"
-# License not yet chosen: see docs/DECISIONS.md (OD-6). Until then, all rights reserved.
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "httpx>=0.27,<1",
 ]

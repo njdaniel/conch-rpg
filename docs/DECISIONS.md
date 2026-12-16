@@ -56,10 +56,10 @@ Conch is Go and ADR-023's worker will be Go. conch-rpg is Python. *Recommendatio
 Python for conch-rpg; the contract is held by tests (golden mention table, real-`conchd`
 integration script), not by sharing `pkg/schema`.
 
-### OD-6 License
+### OD-6 License — decided: MIT
 
-Not chosen; the repo is unlicensed (all rights reserved) until you pick. Conch is AGPL-3.0;
-conch-rpg copies no Conch code and talks to it only over its network API.
+Decided by the owner on 2026-12-15: MIT (see LICENSE). Conch is AGPL-3.0; conch-rpg copies
+no Conch code and talks to it only over its network API.
 
 ### OD-7 Ruleset documents
 
